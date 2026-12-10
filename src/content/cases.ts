@@ -39,7 +39,7 @@ export const cases: CaseStudy[] = [
     client: caseClient,
     title: 'Online Store Growth',
     subtitle: 'Flexible Connection Options',
-    summary: 'Learn how our flexible analytics platform helped a major lender improve its risk checks and tailor its client service.',
+    summary: 'Learn how our flexible analytics platform helped a major retailer improve its fraud checks and tailor its customer service.',
   },
   {
     slug: 'power-of-planning',
