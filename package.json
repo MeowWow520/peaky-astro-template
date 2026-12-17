@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Peaky is a dark, multi-page Astro 7 + Tailwind CSS v4 template for SaaS and finance software, with sections that can each be installed on their own.",
   "license": "SEE LICENSE IN LICENSES.md",
-  "packageManager": "pnpm@11.22.0",
+  "packageManager": "npm@11.21.3",
   "engines": {
     "node": ">=22.23.4"
   },
