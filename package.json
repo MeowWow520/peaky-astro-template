@@ -14,8 +14,8 @@
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
-    "build": "astro check && astro build",
-    "build:only": "astro build",
+    "build": "astro check && astro build && node scripts/copy-localized-404.mjs",
+    "build:only": "astro build && node scripts/copy-localized-404.mjs",
     "preview": "astro preview"
   },
   "dependencies": {

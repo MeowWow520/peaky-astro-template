@@ -11,6 +11,9 @@ import type { ComponentProps } from 'astro/types';
 import type BlogFeatured from '../sections/blog-featured/BlogFeatured.astro';
 import type BlogGrid from '../sections/blog-grid/BlogGrid.astro';
 import type { ImageProp } from '../data/photos';
+import { defaultLocale, locales, supportedLocales, type Locale } from '../i18n/config';
+import { getLocalizedPath, getLocaleFromUrl } from '../i18n/utils';
+import { useTranslations } from '../i18n/translations';
 
 export type BlogEntry = CollectionEntry<'blog'>;
 
@@ -27,15 +30,26 @@ export interface Post {
 }
 
 /** Convert a Markdown entry into the original post card format. */
-export function toPost(entry: BlogEntry): Post {
+export function getBlogSlug(entry: BlogEntry): string {
+  return entry.id.split('/').at(-1) ?? entry.id;
+}
+
+/** A localized directory or explicit frontmatter marks the article language. */
+export function getBlogLocale(entry: BlogEntry): Locale {
+  const folder = entry.id.split('/')[0];
+  const pathLocale = supportedLocales.find((locale) => locales[locale].path === folder && folder !== '');
+  return pathLocale ?? entry.data.locale ?? defaultLocale;
+}
+
+export function toPost(entry: BlogEntry, locale: Locale = defaultLocale): Post {
   const { data } = entry;
 
   return {
-    slug: entry.id,
+    slug: getBlogSlug(entry),
     title: data.title,
     excerpt: data.description,
     category: data.category,
-    date: data.pubDate.toLocaleDateString('en-US', {
+    date: data.pubDate.toLocaleDateString(locale, {
       year: 'numeric',
       month: 'long',
       day: 'numeric',
@@ -51,7 +65,7 @@ export function toPost(entry: BlogEntry): Post {
 }
 
 /** Read published posts, newest first. */
-export async function getBlogEntries(): Promise<BlogEntry[]> {
+async function getAllBlogEntries(): Promise<BlogEntry[]> {
   const entries = await getCollection(
     'blog',
     ({ data }) => !data.draft,
@@ -64,24 +78,42 @@ export async function getBlogEntries(): Promise<BlogEntry[]> {
   );
 }
 
+export async function getBlogEntries(locale: Locale = defaultLocale): Promise<BlogEntry[]> {
+  return (await getAllBlogEntries()).filter((entry) => getBlogLocale(entry) === locale);
+}
+
+/** Only real article translations receive a link or SEO alternate. */
+export async function getArticleLanguagePaths(url: URL): Promise<Partial<Record<Locale, string>>> {
+  const locale = getLocaleFromUrl(url);
+  const slug = url.pathname.replace(/\/$/, '').split('/').at(-1);
+  const entries = await getAllBlogEntries();
+  const current = entries.find((entry) => getBlogLocale(entry) === locale && getBlogSlug(entry) === slug);
+  if (!current) return {};
+  const key = current.data.translationKey ?? getBlogSlug(current);
+  return Object.fromEntries(entries
+    .filter((entry) => (entry.data.translationKey ?? getBlogSlug(entry)) === key)
+    .map((entry) => [getBlogLocale(entry), getLocalizedPath(getBlogLocale(entry), `/blog/${getBlogSlug(entry)}/`)]));
+}
+
 /** Prepare the featured post, remaining posts and category filters. */
-export async function getBlogData() {
-  const entries = await getBlogEntries();
+export async function getBlogData(locale: Locale = defaultLocale) {
+  const entries = await getBlogEntries(locale);
+  const t = useTranslations(locale);
 
   const featured =
     entries.find((entry) => entry.data.featured)
     ?? entries[0];
 
   const featuredPost = featured
-    ? toPost(featured)
+    ? toPost(featured, locale)
     : undefined;
 
   const posts = entries
     .filter((entry) => entry.id !== featured?.id)
-    .map(toPost);
+    .map((entry) => toPost(entry, locale));
 
   const categories = [
-    'All Topics',
+    t('blog.allTopics'),
     ...new Set(posts.map((post) => post.category)),
   ];
 

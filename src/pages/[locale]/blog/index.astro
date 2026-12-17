@@ -1,0 +1,12 @@
+---
+import BlogListPage from '../../../components/BlogListPage.astro';
+import { localizedLocales, locales, type Locale } from '../../../i18n/config';
+
+export function getStaticPaths() {
+  return localizedLocales.map((locale) => ({ params: { locale: locales[locale].path }, props: { locale } }));
+}
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<BlogListPage locale={locale} />

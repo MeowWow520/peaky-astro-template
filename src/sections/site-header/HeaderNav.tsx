@@ -13,6 +13,13 @@ interface Props {
   cta: Link | null;
   /** Prefix for the ids of the menu panel and the drawer. */
   idBase: string;
+  languageOptions: { locale: string; label: string; href: string; current: boolean; unavailable: boolean }[];
+  languageLabel: string;
+  unavailableLabel: string;
+  blogListLabel: string;
+  mobileLabel: string;
+  openMenuLabel: string;
+  closeMenuLabel: string;
 }
 
 /** Below 1024px (Tailwind's `lg`) the burger opens a drawer from the right. */
@@ -30,6 +37,38 @@ const focusRing =
   'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-(--color-accent-soft,#8aa6f8)';
 const barLink = `text-[1rem] leading-[1.7rem] font-light text-(--color-ink-muted,#9ea3bf) no-underline transition-colors duration-200 hover:text-(--color-ink,#ffffff) ${focusRing}`;
 
+function LanguageMenu({ options, label, unavailableLabel, blogListLabel, mobile = false }: {
+  options: Props['languageOptions']; label: string; unavailableLabel: string; blogListLabel: string; mobile?: boolean;
+}) {
+  const current = options.find((option) => option.current);
+  const menuRef = useRef<HTMLDetailsElement>(null);
+  return (
+    <details ref={menuRef} className={`relative text-[0.9375rem] ${mobile ? 'mt-5' : 'mr-4 max-lg:hidden'}`} onKeyDown={(event) => {
+      if (event.key === 'Escape' && menuRef.current?.open) {
+        menuRef.current.open = false;
+        menuRef.current.querySelector('summary')?.focus();
+        event.stopPropagation();
+      }
+    }}>
+      <summary className={`cursor-pointer rounded-[0.5rem] px-3 py-2 text-(--color-ink,#ffffff) ${focusRing}`}>
+        {label}: {current?.label}
+      </summary>
+      <ul className={`${mobile ? 'mt-2' : 'absolute right-0 z-50 mt-2 min-w-48'} m-0 grid list-none gap-1 rounded-[0.75rem] bg-(--color-surface-2,#101636) p-2 shadow-lg`} role="list">
+        {options.map((option) => (
+          <li key={option.locale}>
+            <a href={option.href} lang={option.locale} hrefLang={option.locale}
+              aria-current={option.current ? 'page' : undefined}
+              title={option.unavailable ? unavailableLabel : undefined}
+              className={`block rounded-[0.5rem] px-3 py-2 no-underline hover:bg-(--color-surface-3,#1a243d) ${option.current ? 'font-semibold text-(--color-ink,#ffffff)' : 'text-(--color-ink-muted,#9ea3bf)'} ${focusRing}`}>
+              {option.label}{option.unavailable ? ` — ${blogListLabel}` : ''}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
 /**
  * The header's navigation island.
  * - Desktop (≥1024px): the links, an "Explore" button that opens a morphing
@@ -42,7 +81,7 @@ const barLink = `text-[1rem] leading-[1.7rem] font-light text-(--color-ink-muted
  *   to the burger.
  * Server-rendered by Astro, so every link is in the HTML without JavaScript.
  */
-export default function HeaderNav({ menuLabel, menu, links, cta, idBase }: Props) {
+export default function HeaderNav({ menuLabel, menu, links, cta, idBase, languageOptions, languageLabel, unavailableLabel, blogListLabel, mobileLabel, openMenuLabel, closeMenuLabel }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const burgerRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -187,6 +226,8 @@ export default function HeaderNav({ menuLabel, menu, links, cta, idBase }: Props
         ))}
       </ul>
 
+      <LanguageMenu options={languageOptions} label={languageLabel} unavailableLabel={unavailableLabel} blogListLabel={blogListLabel} />
+
       {cta && (
         <a
           href={cta.href}
@@ -202,7 +243,7 @@ export default function HeaderNav({ menuLabel, menu, links, cta, idBase }: Props
         type="button"
         aria-expanded={drawerOpen}
         aria-controls={drawerId}
-        aria-label={drawerOpen ? 'Close menu' : 'Open menu'}
+        aria-label={drawerOpen ? closeMenuLabel : openMenuLabel}
         onClick={() => setDrawerOpen((open) => !open)}
         className={`group/burger relative z-50 grid size-11 cursor-pointer place-items-center rounded-(--radius-button,0.75rem) border-none bg-transparent p-0 text-(--color-ink,#ffffff) lg:hidden ${focusRing}`}
       >
@@ -222,7 +263,7 @@ export default function HeaderNav({ menuLabel, menu, links, cta, idBase }: Props
         />
         <nav
           id={drawerId}
-          aria-label="Mobile"
+          aria-label={mobileLabel}
           data-in={drawerIn ? '' : undefined}
           className="fixed inset-y-0 right-0 z-40 flex w-[min(22rem,88vw)] translate-x-full flex-col overflow-y-auto bg-(--color-surface-2,#101636) px-5 pt-24 pb-8 transition-transform duration-350 ease-[cubic-bezier(0.2,0.8,0.2,1)] data-in:translate-x-0 motion-reduce:transition-none"
         >
@@ -279,6 +320,7 @@ export default function HeaderNav({ menuLabel, menu, links, cta, idBase }: Props
               </li>
             ))}
           </ul>
+          <LanguageMenu options={languageOptions} label={languageLabel} unavailableLabel={unavailableLabel} blogListLabel={blogListLabel} mobile />
           {cta && (
             <a
               href={cta.href}

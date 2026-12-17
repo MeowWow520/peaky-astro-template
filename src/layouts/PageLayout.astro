@@ -1,19 +1,46 @@
+
 ---
 /**
  * Every page uses this layout: the document shell (BaseLayout) with the site
- * header and footer filled in from src/data/site.ts. Pass the page's SEO
- * props; the page's sections go in the default slot.
+ * header and footer filled in from src/data/site.ts.
+ *
+ * Navigation content is localized according to the current page URL.
  */
-import BaseLayout, { type Props as BaseProps } from './BaseLayout.astro';
+
+import BaseLayout, {
+  type Props as BaseProps,
+} from './BaseLayout.astro';
+
 import SiteHeader from '../sections/site-header/SiteHeader.astro';
 import SiteFooter from '../sections/site-footer/SiteFooter.astro';
-import { footer, header } from '../data/site';
+
+import { getLocalizedNavigation } from '../data/site';
+import { getLocaleFromUrl } from '../i18n/utils';
 
 export type Props = BaseProps;
+
+/** Current page language. */
+const locale = getLocaleFromUrl(Astro.url);
+
+/** Localized navigation configurations. */
+const {
+  header,
+  footer,
+} = getLocalizedNavigation(locale);
 ---
 
 <BaseLayout {...Astro.props}>
-  <SiteHeader slot="header" {...header} />
+
+  <SiteHeader
+    slot="header"
+    {...header}
+  />
+
   <slot />
-  <SiteFooter slot="footer" {...footer} />
+
+  <SiteFooter
+    slot="footer"
+    {...footer}
+  />
+
 </BaseLayout>

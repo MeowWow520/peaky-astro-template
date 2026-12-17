@@ -3,6 +3,11 @@
  * The layout, the SEO head, the header and the footer read them. Edit them
  * once here and every page follows.
  */
+import type { Locale } from '../i18n/config';
+import type { TranslationKey } from '../i18n/translations';
+import { useTranslations } from '../i18n/translations';
+import { getLocalizedPath } from '../i18n/utils';
+
 
 import type { SocialName } from '../sections/site-footer/content';
 
@@ -106,3 +111,100 @@ export const footer = {
 export const contact = {
   email: 'MeowWow520@Gmail.com',
 };
+
+
+
+/* ------------------------------------------------------------
+ * Internationalized site navigation.
+ * ------------------------------------------------------------ */
+
+/** Maps existing navigation labels to translation keys. */
+const navigationKeys: Partial<Record<string, TranslationKey>> = {
+  'Home': 'nav.home',
+  'Explore': 'nav.explore',
+  'Features': 'nav.features',
+  'Blog': 'nav.blog',
+
+  'Get Start': 'nav.getStarted',
+  'Get start': 'nav.getStarted',
+  'Get Started': 'nav.getStarted',
+
+  'Documentation': 'nav.documentation',
+  'Docs': 'nav.documentation',
+  'Download': 'nav.download',
+  'Changelog': 'nav.changelog',
+  'Source Code': 'nav.sourceCode',
+  'Releases': 'nav.releases',
+  'Issues': 'nav.issues',
+  'Pull Request': 'nav.pullRequest',
+  'Contribute': 'nav.contribute',
+  'Contact': 'nav.contact',
+  'FAQ': 'nav.faq',
+
+  'Project': 'menu.project',
+  'Development': 'menu.development',
+  'Community': 'menu.community',
+  'Socials': 'menu.socials',
+};
+
+/**
+ * Generate localized header and footer configurations.
+ *
+ * Original navigation URLs and social links are preserved.
+ */
+export function getLocalizedNavigation(locale: Locale) {
+  const t = useTranslations(locale);
+
+  /** Translate known labels and preserve unknown labels. */
+  const translateLabel = (label: string): string => {
+    const key = navigationKeys[label];
+
+    return key ? t(key) : label;
+  };
+
+  /** Translate a navigation link. */
+  const translateLink = <T extends Link>(link: T): T => ({
+    ...link,
+    label: translateLabel(link.label),
+    href: getLocalizedPath(locale, link.href),
+  });
+
+  return {
+    header: {
+      ...header,
+
+      homeHref: getLocalizedPath(locale, header.homeHref),
+
+      menuLabel: translateLabel(header.menuLabel),
+
+      menu: header.menu.map(group => ({
+        ...group,
+        title: translateLabel(group.title),
+        links: group.links.map(translateLink),
+      })),
+
+      links: header.links.map(translateLink),
+
+      cta: header.cta
+        ? translateLink(header.cta)
+        : null,
+    },
+
+    footer: {
+      ...footer,
+
+      homeHref: getLocalizedPath(locale, footer.homeHref),
+
+      tagline: t('footer.tagline'),
+
+      copyright: [
+        t('footer.copyright').replace('{year}', String(new Date().getFullYear())),
+        t('footer.rights'),
+      ],
+
+      primaryLinks: footer.primaryLinks.map(translateLink),
+
+      legalLinks: footer.legalLinks.map(translateLink),
+    },
+  };
+}

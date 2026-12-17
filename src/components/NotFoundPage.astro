@@ -1,0 +1,30 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import NotFound from '../sections/not-found/NotFound.astro';
+import { useTranslations } from '../i18n/translations';
+import { getLocalizedPath } from '../i18n/utils';
+import type { Locale } from '../i18n/config';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+<PageLayout title={t('meta.notFoundTitle')} description={t('meta.notFoundDescription')} noindex>
+  <NotFound id="not-found-screen" title={t('notFound.title')} intro={t('notFound.intro')} cta={{ label: t('notFound.cta'), href: getLocalizedPath(locale, '/') }} />
+</PageLayout>
+
+<style is:global>
+  body:has(#not-found-screen) { min-height: 100dvh; display: flex; flex-direction: column; }
+  body:has(#not-found-screen) > header,
+  body:has(#not-found-screen) > footer { flex-shrink: 0; }
+  body:has(#not-found-screen) > main { display: flex; flex: 1 0 auto; flex-direction: column; }
+  #not-found-screen { display: flex; flex: 1; align-items: center; justify-content: center; padding: 1rem 0; }
+  #not-found-screen > div > svg { width: min(24rem, 30dvh, 100%); height: auto; }
+  #not-found-screen h1 { margin-top: 1rem; font-size: clamp(1.8rem, 3vw, 3rem); line-height: 1.2; }
+  #not-found-screen p { margin-top: 0.75rem; font-size: 0.95rem; line-height: 1.6; }
+  #not-found-screen > div > div { margin-top: 1.25rem; }
+  body:has(#not-found-screen) > header > div { padding-top: 1rem; padding-bottom: 1rem; }
+  body:has(#not-found-screen) > footer > div:not([aria-hidden]) { padding-top: 1rem; padding-bottom: 1rem; }
+  body:has(#not-found-screen) > footer > div:not([aria-hidden]) > div:first-child { padding-bottom: 1rem; gap: 1rem; }
+  body:has(#not-found-screen) > footer > div:not([aria-hidden]) > div:last-child { padding-top: 1rem; row-gap: 1rem; }
+</style>

@@ -32,6 +32,9 @@ const blog = defineCollection({
 
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
+    locale: z.enum(['en-US', 'zh-CN', 'ja-JP', 'ko-KR']).optional(),
+    /** Match translated articles even when their file names differ. */
+    translationKey: z.string().optional(),
   }),
 });
 

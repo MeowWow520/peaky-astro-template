@@ -1,0 +1,19 @@
+---
+import { render } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import PostArticle from '../sections/post-article/PostArticle.astro';
+import { toPost, type BlogEntry } from '../content/blog';
+import { useTranslations } from '../i18n/translations';
+import type { Locale } from '../i18n/config';
+
+interface Props { entry: BlogEntry; locale: Locale }
+const { entry, locale } = Astro.props;
+const post = toPost(entry, locale);
+const { Content } = await render(entry);
+const t = useTranslations(locale);
+---
+<PageLayout title={post.title} description={post.excerpt} type="article">
+  <PostArticle post={post} cover={post.photo} newsletter={null} blocks={[]} publishedLabel={t('blog.published')} byLabel={t('blog.by')}>
+    <Content />
+  </PostArticle>
+</PageLayout>

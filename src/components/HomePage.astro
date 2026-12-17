@@ -1,0 +1,30 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import HeroDashboard from '../sections/hero-dashboard/HeroDashboard.astro';
+import LogoMarquee from '../sections/logo-marquee/LogoMarquee.astro';
+import IconCards from '../sections/icon-cards/IconCards.astro';
+import JourneyBento from '../sections/journey-bento/JourneyBento.astro';
+import FeatureRows from '../sections/feature-rows/FeatureRows.astro';
+import FaqSplit from '../sections/faq-split/FaqSplit.astro';
+import ContactSplit from '../sections/contact-split/ContactSplit.astro';
+import { defaultLocale, type Locale } from '../i18n/config';
+import { getHomeContent } from '../i18n/content';
+import { getLocalizedPath } from '../i18n/utils';
+import { useTranslations } from '../i18n/translations';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const home = getHomeContent(locale);
+const t = useTranslations(locale);
+home.hero.secondary.href = getLocalizedPath(locale, home.hero.secondary.href);
+---
+
+<PageLayout title={locale === defaultLocale ? undefined : home.hero.title[1]} description={t('meta.homeDescription')}>
+  <HeroDashboard {...home.hero} />
+  <LogoMarquee {...home.logos} />
+  <IconCards {...home.intro} />
+  <JourneyBento {...home.journey} />
+  <FeatureRows id="features" {...home.how} />
+  <FaqSplit id="faq" {...home.faq} />
+  <ContactSplit {...home.contact} />
+</PageLayout>

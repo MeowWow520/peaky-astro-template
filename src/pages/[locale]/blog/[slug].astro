@@ -1,0 +1,20 @@
+---
+import BlogArticlePage from '../../../components/BlogArticlePage.astro';
+import { getBlogEntries, getBlogSlug } from '../../../content/blog';
+import { localizedLocales, locales, type Locale } from '../../../i18n/config';
+import type { BlogEntry } from '../../../content/blog';
+
+export async function getStaticPaths() {
+  const groups = await Promise.all(localizedLocales.map(async (locale) =>
+    (await getBlogEntries(locale)).map((entry) => ({
+      params: { locale: locales[locale].path, slug: getBlogSlug(entry) },
+      props: { entry, locale },
+    })),
+  ));
+  return groups.flat();
+}
+
+interface Props { entry: BlogEntry; locale: Locale }
+const { entry, locale } = Astro.props;
+---
+<BlogArticlePage entry={entry} locale={locale} />

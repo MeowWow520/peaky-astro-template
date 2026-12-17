@@ -40,6 +40,7 @@ export interface Props {
   intro?: string;
   /** Filter pills; the first shows every post, the others match a post's category. An empty list hides the pills. */
   categories?: string[];
+  filterLabel?: string;
   /** Link text on every card. */
   cta?: string;
   /** Start of each card's link; the post's slug is appended. */
@@ -56,6 +57,7 @@ const {
   title = defaultTitle,
   intro = defaultIntro,
   categories = defaultCategories,
+  filterLabel = 'Filter posts by category',
   cta = defaultCta,
   hrefBase = defaultHrefBase,
   posts = defaultPosts,
@@ -104,7 +106,7 @@ const cardTitle = headingLevel === 'h1' ? 'h3' : 'h4';
         <div
           class:list={['mt-[3.375rem] flex flex-wrap justify-center gap-x-0 gap-y-[1.875rem]', reveal.fade]}
           role="group"
-          aria-label="Filter posts by category"
+          aria-label={filterLabel}
           data-enter
           data-stagger="head"
         >

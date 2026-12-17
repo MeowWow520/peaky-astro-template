@@ -34,4 +34,31 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+
+
+  // Internationalization.
+  i18n: {
+    defaultLocale: 'en-US',
+
+    locales: [
+      'en-US',
+      {
+        path: 'zh-cn',
+        codes: ['zh-CN', 'zh-Hans', 'zh'],
+      },
+      {
+        path: 'ja-jp',
+        codes: ['ja-JP', 'ja'],
+      },
+      {
+        path: 'ko-kr',
+        codes: ['ko-KR', 'ko'],
+      },
+    ],
+
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
+
 });

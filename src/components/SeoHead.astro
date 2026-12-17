@@ -5,6 +5,10 @@
  * Site-wide values live in src/data/site.ts; `site` in astro.config.mjs makes
  * canonical and image URLs absolute.
  */
+
+import { getLocaleFromUrl } from '../i18n/utils';
+import { getArticleLanguagePaths } from '../content/blog';
+import { getPageAlternates, getRouteKind } from '../i18n/routes';
 import { site } from '../data/site';
 
 export interface Props {
@@ -30,19 +34,29 @@ const fullTitle = title ? `${title} · ${site.name}` : site.tagline ? `${site.na
 const base = Astro.site ?? Astro.url;
 const canonical = new URL(Astro.url.pathname, base).href;
 const imageUrl = image ? new URL(image, base).href : null;
-const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/index.html';
+const routeKind = getRouteKind(Astro.url.pathname);
+const isHome = routeKind === 'home';
+const articlePaths = routeKind === 'article' ? await getArticleLanguagePaths(Astro.url) : {};
+const alternates = noindex ? [] : getPageAlternates(Astro.url, articlePaths);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: site.name,
-  description: site.description,
-  url: new URL('/', base).href,
+  description,
+  url: canonical,
 };
+
+/** Current page language. */
+const locale = getLocaleFromUrl(Astro.url);
+
 ---
 
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonical} />
+{!noindex && <link rel="canonical" href={canonical} />}
+{alternates.map(({ locale: alternateLocale, path }) => (
+  <link rel="alternate" hreflang={alternateLocale} href={new URL(path, base).href} />
+))}
 <link
   rel="sitemap"
   href="/sitemap-index.xml"
@@ -56,7 +70,7 @@ const jsonLd = {
 <meta property="og:title" content={title ?? fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
-<meta property="og:locale" content={site.locale.replace('-', '_')} />
+<meta property="og:locale" content={locale.replace('-', '_')} />
 {
   imageUrl && (
     <>
