@@ -1,9 +1,32 @@
+
+# Dependencies
 node_modules/
+
+# Build output
 dist/
 .astro/
-.aymu/sandboxes/
-.aymu/previews/
-.aymu/reports/
-.aymu/source-shots/
-.aymu/demo-build/
+
+# Cloudflare
+.wrangler/
+.dev.vars
+.dev.vars.*
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# IDE and editors
+.idea/
+.vscode/
+
+# Operating system
 .DS_Store
+Thumbs.db
+
+# Temporary files
+.temps/
+*.tmp

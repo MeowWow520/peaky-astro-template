@@ -2,8 +2,10 @@
   "name": "escape-from-lily-website",
   "version": "1.0.0",
   "private": true,
+  "description": "The official website of Escape from Lily.",
+  "author": "MeowWow520",
+  "homepage": "https://app.efl.meowwow520.moe",
   "type": "module",
-  "description": "Official website of Escape from Lily",
   "license": "SEE LICENSE IN LICENSES.md",
   "packageManager": "npm@11.21.3",
   "engines": {
