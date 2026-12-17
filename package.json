@@ -1,9 +1,9 @@
 {
-  "name": "peaky-astro-template",
-  "version": "1.0.1",
+  "name": "escape-from-lily-website",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Peaky is a dark, multi-page Astro 7 + Tailwind CSS v4 template for SaaS and finance software, with sections that can each be installed on their own.",
+  "description": "Official website of Escape from Lily",
   "license": "SEE LICENSE IN LICENSES.md",
   "packageManager": "npm@11.21.3",
   "engines": {
