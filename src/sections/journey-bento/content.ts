@@ -18,6 +18,21 @@ export interface PanelRow {
 /** One app tile in the integration panel (AppTile.astro draws the glyph). */
 export type AppGlyph = 'chat' | 'swirl' | 'petals';
 
+/** A custom technology logo displayed in an app tile. */
+export interface CustomAppTile {
+  name: string;
+  /** Custom SVG path drawn on a 24px grid. */
+  path?: string;
+  /** URL of a local or external logo image. */
+  src?: string;
+  /** Custom icon colour. */
+  color?: string;
+}
+
+/** An original glyph or a custom technology logo. */
+export type AppTileData = AppGlyph | CustomAppTile;
+
+
 export interface IntegrationCardData {
   title: string;
   text: string;
@@ -27,7 +42,7 @@ export interface IntegrationCardData {
   /** Line under the app tiles; empty hides it. */
   note?: string;
   /** The tiles, joined by connector lines (three fit one row). */
-  apps?: AppGlyph[];
+  apps?: AppTileData[];
 }
 
 export interface InfrastructureCardData {

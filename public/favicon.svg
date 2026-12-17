@@ -1,6 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <circle cx="24" cy="24" r="24" fill="#101636"/>
-  <path d="M11 33 21.5 15.5 27 25l3.2-4.6L37 33Z" fill="#3a6ef2"/>
-  <path d="m21.5 15.5 3.4 5.8-3.4-1.6-3.2 1.8Z" fill="#8aa6f8"/>
-  <circle cx="33.5" cy="14.5" r="2.5" fill="#8aa6f8"/>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 64 64"
+  fill="none"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <!-- Background. -->
+  <rect width="64" height="64" rx="12" fill="#100b29"/>
+
+  <!-- Upper petals. -->
+  <path
+    d="M32 48C20 41 10 25 15 12c11 3 17 14 17 25C31 22 38 10 44 7c8 16 0 32-12 41Z"
+    stroke="#f72585"
+    stroke-width="4"
+  />
+
+  <!-- Lower petals. -->
+  <path
+    d="M32 48C17 48 7 37 6 26c11-2 21 7 26 22 8-14 17-21 26-19-2 12-12 20-26 19Z"
+    stroke="#4895ef"
+    stroke-width="4"
+  />
+
+  <!-- Stem. -->
+  <path
+    d="M32 36v21"
+    stroke="#c0b5dc"
+    stroke-width="3"
+  />
+
+  <!-- Central highlight. -->
+  <circle cx="32" cy="29" r="2.5" fill="#ffffff"/>
 </svg>

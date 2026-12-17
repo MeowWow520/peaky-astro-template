@@ -1,39 +1,106 @@
+
 ---
 /**
  * Integration widget: a big figure, a row of app tiles joined by connector
  * lines, and an optional note, on a grid panel.
+ *
+ * Supports original glyphs and custom technology logos.
  */
 import AppTile from './AppTile.astro';
 import GridPanel from './GridPanel.astro';
 import StatFigure from './StatFigure.astro';
-import { defaultApps, type AppGlyph } from './content';
+import { defaultApps, type AppTileData } from './content';
 
 export interface Props {
   stat: string;
   statLabel: string;
   note?: string;
-  apps?: AppGlyph[];
+  apps?: AppTileData[];
 }
 
-const { stat, statLabel, note, apps = defaultApps } = Astro.props;
+const {
+  stat,
+  statLabel,
+  note,
+  apps = defaultApps,
+} = Astro.props;
 ---
 
 <GridPanel class="px-[1.5625rem] pt-9 pb-6">
   <StatFigure label={statLabel} stat={stat} />
+
   <div class="mt-[2.1875rem] flex flex-wrap items-center gap-10 md:gap-0">
     {
       apps.map((glyph, index) => (
         <>
           {index > 0 && (
-            <svg aria-hidden="true" class="hidden h-2 min-w-6 flex-1 text-(--color-ink-dim,#777e90) md:block" preserveAspectRatio="none" viewBox="0 0 57 8">
-              <path d="M2 4h53" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" />
-              <path d="m2 1.5 3 2.5-3 2.5Z" fill="currentColor" />
+            <svg
+              aria-hidden="true"
+              class="hidden h-2 min-w-6 flex-1 text-(--color-ink-dim,#777e90) md:block"
+              preserveAspectRatio="none"
+              viewBox="0 0 57 8"
+            >
+              <path
+                d="M2 4h53"
+                stroke="currentColor"
+                stroke-width="1"
+                vector-effect="non-scaling-stroke"
+              />
+              <path
+                d="m55 4-4-2.5v5Z"
+                fill="currentColor"
+              />
             </svg>
           )}
-          <AppTile glyph={glyph} />
+
+          {typeof glyph === 'string' ? (
+            <AppTile glyph={glyph} />
+          ) : (
+            <span
+              class="grid size-20 flex-none place-items-center rounded-[1.5rem] bg-(--color-surface-3,#1a243d)"
+              role="img"
+              aria-label={glyph.name}
+              title={glyph.name}
+              style={`color: ${glyph.color ?? 'var(--color-ink, #ffffff)'}`}
+            >
+              {glyph.path ? (
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="44"
+                  height="44"
+                >
+                  <path
+                    d={glyph.path}
+                    fill="currentColor"
+                  />
+                </svg>
+              ) : glyph.src ? (
+                <img
+                  src={glyph.src}
+                  alt=""
+                  width="44"
+                  height="44"
+                  class="size-11 object-contain"
+                  loading="lazy"
+                />
+              ) : (
+                <span class="px-1 text-center text-sm font-semibold">
+                  {glyph.name}
+                </span>
+              )}
+            </span>
+          )}
         </>
       ))
     }
   </div>
-  {note && <p class="mt-11 mb-0 max-w-[23.125rem] text-[1rem] leading-[1.8rem] text-(--color-ink-muted,#9ea3bf)">{note}</p>}
+
+  {
+    note && (
+      <p class="mt-11 mb-0 max-w-[23.125rem] text-[1rem] leading-[1.8rem] text-(--color-ink-muted,#9ea3bf)">
+        {note}
+      </p>
+    )
+  }
 </GridPanel>

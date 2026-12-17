@@ -1,0 +1,200 @@
+---
+/**
+ * Custom feature preview card.
+ *
+ * Supports syntax-highlighted source code, application screenshots,
+ * and simple architecture diagrams.
+ *
+ * Styling follows the existing theme tokens and reveal animation.
+ * The preview uses a 16:9 layout for a wider software-like presentation.
+ */
+import { Code } from 'astro:components';
+import { reveal } from './reveal';
+import type { FeaturePreview } from './content';
+
+export interface Props {
+  preview: FeaturePreview;
+  class?: string;
+}
+
+const {
+  preview,
+  class: className,
+} = Astro.props;
+---
+
+<div
+  class:list={[
+    'flex min-w-0 overflow-hidden rounded-(--radius-card,2rem) bg-(--color-surface,#0a0e28)',
+    preview.kind === 'diagram'
+      ? 'h-auto'
+      : 'aspect-[16/9]',
+    reveal.rise,
+    className,
+  ]}
+  data-enter
+>
+  {
+    preview.kind === 'code' && (
+      <div class="flex min-w-0 flex-1 flex-col overflow-hidden">
+
+        <!-- macOS-style window title bar. -->
+        <div class="relative flex items-center justify-center border-b border-(--color-line,#30204f) bg-(--color-surface-2,#191036) px-5 py-4">
+          <div
+            class="absolute left-5 flex items-center gap-2"
+            aria-hidden="true"
+          >
+            <span class="size-2.5 rounded-full bg-[#ff5f57]"></span>
+            <span class="size-2.5 rounded-full bg-[#febc2e]"></span>
+            <span class="size-2.5 rounded-full bg-[#28c840]"></span>
+          </div>
+
+          <span class="mx-16 truncate text-sm text-(--color-ink-muted,#c0b5dc)">
+            {preview.filename}
+          </span>
+        </div>
+
+        <!-- Syntax-highlighted code. -->
+        <div class="preview-code flex-1 overflow-auto">
+          <Code
+            code={preview.code}
+            lang="java"
+            theme="material-theme-palenight"
+          />
+        </div>
+
+        <!-- Editor status bar. -->
+        <div class="flex items-center justify-end gap-4 border-t border-(--color-line,#30204f) bg-(--color-surface-2,#191036) px-5 py-2.5 text-xs text-(--color-ink-dim,#998bb8)">
+          <span>Java</span>
+          <span>UTF-8</span>
+          <span>LF</span>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    preview.kind === 'image' && (
+      <figure class="m-0 flex flex-1 flex-col gap-4 p-5">
+        <div class="flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-(--radius-panel,1rem) bg-(--color-surface-2,#191036)">
+          <img
+            src={preview.src}
+            alt={preview.alt}
+            loading="lazy"
+            decoding="async"
+            class="block max-h-full max-w-full object-contain"
+          />
+        </div>
+
+        {preview.caption && (
+          <figcaption class="shrink-0 text-center text-sm text-(--color-ink-muted,#9ea3bf)">
+            {preview.caption}
+          </figcaption>
+        )}
+      </figure>
+    )
+  }
+
+  {
+    preview.kind === 'diagram' && (
+      <div class="flex flex-1 flex-col justify-center gap-5 p-6 md:p-8">
+
+        {preview.title && (
+          <p class="m-0 text-center text-lg font-medium text-(--color-ink,#ffffff)">
+            {preview.title}
+          </p>
+        )}
+
+        <ol class="m-0 flex list-none flex-1 flex-col items-center justify-center p-0">
+          {preview.nodes.map((node, index) => (
+            <li class="flex w-full max-w-[22rem] flex-col items-center">
+
+              {index > 0 && (
+                <svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  aria-hidden="true"
+                  class="my-1 text-(--color-ink-dim,#998bb8)"
+                >
+                  <path
+                    d="M12 2v18m-5-5 5 5 5-5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              )}
+
+              <div class="flex w-full flex-col gap-1 rounded-(--radius-panel,1rem) border border-(--color-line,#30204f) bg-(--color-surface-2,#191036) px-5 py-3 text-center">
+                <span class="font-medium text-(--color-accent-soft,#4895ef)">
+                  {node.title}
+                </span>
+
+                {node.description && (
+                  <span class="text-xs leading-relaxed text-(--color-ink-muted,#c0b5dc)">
+                    {node.description}
+                  </span>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  /* Source code preview */
+  .preview-code {
+    min-width: 0;
+    min-height: 0;
+    padding: 0.75rem 0;
+  }
+
+  .preview-code :global(pre) {
+    margin: 0;
+    padding: 0.5rem 1rem;
+    height: 100%;
+    overflow: auto;
+    background: transparent !important;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.85rem;
+    line-height: 1.9;
+    tab-size: 4;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line, #30204f) transparent;
+  }
+
+  .preview-code :global(code) {
+    font-family: inherit;
+    counter-reset: line;
+  }
+
+  /* Automatic line numbering. */
+  .preview-code :global(.line::before) {
+    counter-increment: line;
+    content: counter(line);
+    display: inline-block;
+    width: 1.75rem;
+    margin-right: 1rem;
+    text-align: right;
+    color: var(--color-ink-dim, #998bb8);
+    user-select: none;
+  }
+
+  @media (max-width: 768px) {
+    .preview-code :global(pre) {
+      font-size: 0.78rem;
+      line-height: 1.7;
+    }
+
+    .preview-code :global(.line::before) {
+      width: 1.5rem;
+      margin-right: 0.75rem;
+    }
+  }
+</style>

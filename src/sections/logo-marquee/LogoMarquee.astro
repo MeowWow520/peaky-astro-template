@@ -95,9 +95,19 @@ const look = looks[variant];
           <ul class:list={['m-0 flex shrink-0 list-none items-center p-0', look.copy]} role="list" aria-hidden={copy === 1 ? 'true' : undefined}>
             {items.map((logo) => (
               <li data-item={copy === 0 ? 'logo' : undefined} class:list={['flex shrink-0 items-center font-semibold tracking-[-0.03em] whitespace-nowrap', look.item]}>
-                {logo.mark && logo.mark !== 'none' && (
+                {logo.path ? (
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    class:list={['shrink-0', look.mark]}
+                  >
+                    <path d={logo.path} fill="currentColor" />
+                  </svg>
+                ) : logo.src ? (
+                  <img src={logo.src} alt="" class:list={['shrink-0 object-contain', look.mark]} />
+                ) : logo.mark && logo.mark !== 'none' ? (
                   <LogoMark name={logo.mark} class:list={['shrink-0', look.mark]} />
-                )}
+                ) : null}
                 <span>{logo.name}</span>
               </li>
             ))}

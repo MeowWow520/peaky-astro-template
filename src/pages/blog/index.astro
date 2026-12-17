@@ -1,12 +1,49 @@
+
 ---
-/** Blog list: posts live in src/content/blog.ts. */
+/** Blog list: posts live in the Markdown content collection. */
+
 import PageLayout from '../../layouts/PageLayout.astro';
 import BlogFeatured from '../../sections/blog-featured/BlogFeatured.astro';
 import BlogGrid from '../../sections/blog-grid/BlogGrid.astro';
-import { blogPage, categories, featuredPost, posts } from '../../content/blog';
+import { blogPage, getBlogData } from '../../content/blog';
+
+const {
+  featuredPost,
+  posts,
+  categories,
+} = await getBlogData();
 ---
 
-<PageLayout title="Blog" description="News, guides and ideas on modern finance from the Peaky team.">
-  <BlogFeatured {...blogPage.hero} post={featuredPost} />
-  <BlogGrid {...blogPage.grid} categories={categories} posts={posts} />
+<PageLayout
+  title="Blog"
+  description="Development logs, technical explorations, and thoughts from Escape from Lily."
+>
+  {
+    featuredPost ? (
+      <BlogFeatured
+        {...blogPage.hero}
+        post={featuredPost}
+      />
+    ) : (
+      <section class="mx-auto max-w-3xl px-5 py-20 text-center">
+        <h1 class="text-4xl">
+          {blogPage.hero.title}
+        </h1>
+
+        <p class="mt-4 text-(--color-ink-muted,#c0b5dc)">
+          No posts yet. More stories are on the way.
+        </p>
+      </section>
+    )
+  }
+
+  {
+    posts.length > 0 && (
+      <BlogGrid
+        {...blogPage.grid}
+        categories={categories}
+        posts={posts}
+      />
+    )
+  }
 </PageLayout>

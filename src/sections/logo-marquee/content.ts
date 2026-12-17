@@ -9,6 +9,10 @@ export interface Logo {
   name: string;
   /** Glyph drawn before the name; 'none' shows the wordmark alone. */
   mark?: MarkName;
+  /** Custom SVG path drawn on a 24px grid. */
+  path?: string;
+  /** URL of an external or local logo image. */
+  src?: string;
 }
 
 /** Marks used, in order, when a logo is given as a plain name. */

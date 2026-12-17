@@ -1,3 +1,4 @@
+
 ---
 /** Home page: composes sections from src/sections/ with the copy in src/content/home.ts. */
 import PageLayout from '../layouts/PageLayout.astro';
@@ -6,21 +7,16 @@ import LogoMarquee from '../sections/logo-marquee/LogoMarquee.astro';
 import IconCards from '../sections/icon-cards/IconCards.astro';
 import JourneyBento from '../sections/journey-bento/JourneyBento.astro';
 import FeatureRows from '../sections/feature-rows/FeatureRows.astro';
-import PricingPlans from '../sections/pricing-plans/PricingPlans.astro';
-import TestimonialGrid from '../sections/testimonial-grid/TestimonialGrid.astro';
 import FaqSplit from '../sections/faq-split/FaqSplit.astro';
 import ContactSplit from '../sections/contact-split/ContactSplit.astro';
 import { home } from '../content/home';
 ---
-
 <PageLayout>
   <HeroDashboard {...home.hero} />
   <LogoMarquee {...home.logos} />
   <IconCards {...home.intro} />
   <JourneyBento {...home.journey} />
   <FeatureRows id="features" {...home.how} />
-  <PricingPlans id="plans" {...home.pricing} />
-  <TestimonialGrid {...home.testimonials} />
   <FaqSplit id="faq" {...home.faq} />
   <ContactSplit {...home.contact} />
 </PageLayout>

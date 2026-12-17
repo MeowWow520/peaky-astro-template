@@ -117,8 +117,8 @@ export default function HeaderNav({ menuLabel, menu, links, cta, idBase }: Props
   return (
     <div ref={rootRef} className="contents">
       {/* Desktop bar: Explore button + links. */}
-      <ul className="absolute top-1/2 left-1/2 m-0 flex -translate-1/2 list-none items-center gap-8 p-0 max-lg:hidden" role="list">
-        <li className="relative" onMouseEnter={hoverOpen} onMouseLeave={hoverClose}>
+      <ul className="relative m-0 ml-auto mr-8 flex list-none items-center gap-8 p-0 max-lg:hidden" role="list">
+        <li onMouseEnter={hoverOpen} onMouseLeave={hoverClose}>
           <button
             ref={triggerRef}
             type="button"
@@ -153,10 +153,10 @@ export default function HeaderNav({ menuLabel, menu, links, cta, idBase }: Props
             id={panelId}
             data-open={menuOpen ? '' : undefined}
             inert={!menuOpen}
-            className="invisible absolute top-[calc(100%_+_1rem)] left-[-1.5rem] z-50 grid w-[44rem] origin-top grid-rows-[0fr] scale-[0.96] rounded-(--radius-panel,1rem) bg-(--color-surface-2,#101636) opacity-0 transition-[grid-template-rows,opacity,scale,visibility] duration-[220ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] data-open:visible data-open:grid-rows-[1fr] data-open:scale-100 data-open:opacity-100 motion-reduce:transition-none"
+            className="invisible absolute top-[calc(100%_+_1rem)] right-0 z-50 grid w-[44rem] origin-top-right grid-rows-[0fr] scale-[0.96] rounded-(--radius-panel,1rem) bg-(--color-surface-2,#101636) opacity-0 transition-[grid-template-rows,opacity,scale,visibility] duration-[220ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] data-open:visible data-open:grid-rows-[1fr] data-open:scale-100 data-open:opacity-100 motion-reduce:transition-none"
           >
             <div className="overflow-hidden">
-              <div className="grid grid-cols-3 gap-6 p-6">
+              <div className="grid grid-cols-4 gap-6 p-6">
                 {menu.map((group) => (
                   <div key={group.title}>
                     <p className="m-0 mb-3 text-[0.75rem] leading-[1.25rem] font-normal text-(--color-ink-dim,#777e90)">{group.title}</p>

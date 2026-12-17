@@ -1,16 +1,45 @@
+
 ---
-/** One page per post in src/content/blog.ts (the featured story included). */
+/** One page per Markdown post in the blog content collection. */
+
+import { render } from 'astro:content';
 import PageLayout from '../../layouts/PageLayout.astro';
 import PostArticle from '../../sections/post-article/PostArticle.astro';
-import { featuredPost, postArticle, posts } from '../../content/blog';
+import {
+  getBlogEntries,
+  toPost,
+} from '../../content/blog';
 
-export function getStaticPaths() {
-  return [featuredPost, ...posts].map((post) => ({ params: { slug: post.slug }, props: { post } }));
+export async function getStaticPaths() {
+  const entries = await getBlogEntries();
+
+  return entries.map((entry) => ({
+    params: {
+      slug: entry.id,
+    },
+    props: {
+      entry,
+    },
+  }));
 }
 
-const { post } = Astro.props;
+const { entry } = Astro.props;
+
+const post = toPost(entry);
+const { Content } = await render(entry);
 ---
 
-<PageLayout title={post.title} description={post.excerpt} type="article">
-  <PostArticle post={post} {...postArticle} />
+<PageLayout
+  title={post.title}
+  description={post.excerpt}
+  type="article"
+>
+  <PostArticle
+    post={post}
+    cover={post.photo}
+    newsletter={null}
+    blocks={[]}
+  >
+    <Content />
+  </PostArticle>
 </PageLayout>

@@ -11,34 +11,39 @@ import type FaqSplit from '../sections/faq-split/FaqSplit.astro';
 import type TestimonialGrid from '../sections/testimonial-grid/TestimonialGrid.astro';
 
 export const faq = {
-  title: ['Frequent', 'Questions'],
-  intro: 'Can’t find the answer you need?',
-  contact: { label: 'Talk to us', href: '/#contact' },
+  title: ['Frequently Asked', 'Questions'],
+  intro: 'Still have something to ask?',
+  contact: { label: 'Open an Issue', href: 'https://github.com/MeowWow520/escape-from-lily-java/issues' },
   items: [
     {
-      question: 'What is Peaky?',
+      question: 'What is Escape from Lily?',
       answer:
-        'Peaky is a cloud platform that brings a set of finance and operations tools into one shared workspace, built to simplify daily work, improve teamwork, and keep output high.',
+        'Escape from Lily is an experimental Java project exploring desktop application development, graphics rendering, and user interface design.',
     },
     {
-      question: 'What tools does Peaky include?',
+      question: 'Why is it called Escape from Lily?',
       answer:
-        'Peaky includes dashboards, budget planning, reporting and account syncing in one workspace, each made to cut busywork, help teams work together, and lift efficiency.',
+        'There is no particular explanation yet. The name is part of the project\'s identity, just like its open-ended direction.',
     },
     {
-      question: 'What are the main features of Peaky?',
+      question: 'What technologies does it use?',
       answer:
-        'Peaky gives you live dashboards, budget planners, scheduled reports and secure account links, all designed to speed up routine tasks and keep every team aligned.',
+        'The project uses Java, LWJGL, GLFW, OpenGL, NanoVG, and Maven, along with other libraries and development tools.',
     },
     {
-      question: 'How can Peaky help my business?',
+      question: 'Is the application ready to use?',
       answer:
-        'Peaky replaces scattered spreadsheets with one clear view of your money, so your team spends less time collecting numbers and more time acting on them.',
+        'Not yet. Escape from Lily is currently in development, and its architecture and features are subject to change.',
     },
     {
-      question: 'Does Peaky work for teams of any size?',
+      question: 'How can I contribute?',
       answer:
-        'Yes. Small teams start on the free plan and add seats as they grow, while larger companies use roles, approvals and audit logs to keep every department in step.',
+        'You can explore the source code on GitHub, report issues, share ideas, or submit pull requests.',
+    },
+    {
+      question: 'What is the long-term goal?',
+      answer:
+        'There is no fixed destination yet. It may eventually become a practical desktop application, but exploration and learning remain central to the project.',
     },
   ],
 } satisfies ComponentProps<typeof FaqSplit>;

@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://app.efl.meowwow520.moe/sitemap-index.xml

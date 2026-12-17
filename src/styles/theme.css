@@ -1,3 +1,4 @@
+
 /*
  * Peaky theme: the Tailwind CSS v4 way to customise the design.
  *
@@ -10,7 +11,7 @@
  * The sections in src/sections/ use the same variables with their default as a
  * fallback, e.g. `bg-(--color-accent,#3a6ef2)`, so each section also works when
  * copied into a project that does not have this file.
- *
+ * 
  * Roles:
  *   bg            page (deep navy)
  *   surface       cards and panels on the page
@@ -22,22 +23,26 @@
  *   accent-soft   lighter blue for chart layers
  *   success       green badges ("Popular", tags, version labels); success-ink text on it
  *   glow          the blue light behind the hero and the footer
+ *  
+ * Color:
+ *   https://coolors.co/palette/f72585-b5179e-7209b7-560bad-480ca8-3a0ca3-3f37c9-4361ee-4895ef-4cc9f0
+ * 
  */
 @theme static {
-  --color-bg: #05071a;
-  --color-surface: #0a0e28;
-  --color-surface-2: #101636;
-  --color-surface-3: #1a243d;
+  --color-bg: #08051a;
+  --color-surface: #100b29;
+  --color-surface-2: #191036;
+  --color-surface-3: #241746;
   --color-ink: #ffffff;
-  --color-ink-muted: #9ea3bf;
-  --color-ink-dim: #777e90;
-  --color-line: #1c2446;
-  --color-accent: #3a6ef2;
+  --color-ink-muted: #c0b5dc;
+  --color-ink-dim: #998bb8;
+  --color-line: #30204f;
+  --color-accent: #f72585;
   --color-accent-ink: #ffffff;
-  --color-accent-soft: #8aa6f8;
-  --color-success: #47cc88;
-  --color-success-ink: #05071a;
-  --color-glow: #2f5bff;
+  --color-accent-soft: #4895ef;
+  --color-success: #4cc9f0;
+  --color-success-ink: #08051a;
+  --color-glow: #7209b7;
   --font-display: "Sora Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-sans: "Sora Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;

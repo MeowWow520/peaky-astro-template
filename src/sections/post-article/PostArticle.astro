@@ -1,3 +1,4 @@
+
 ---
 /**
  * Blog post article: a green category tag, a centred 72px title and a meta
@@ -16,6 +17,12 @@
  *
  * Styling is Tailwind utilities only; colours and fonts read the theme tokens
  * with a fallback.
+ *
+ * Extended for Escape from Lily:
+ * - Supports Markdown content through the default slot.
+ * - Supports the original block-based article format.
+ * - Hides the cover placeholder for Markdown articles without a cover.
+ * - Provides custom Markdown typography and syntax-highlighted code styling.
  */
 import NewsletterForm from './NewsletterForm';
 import PhotoSlot from './PhotoSlot.astro';
@@ -37,20 +44,28 @@ import {
 export interface Props {
   /** Optional id on the root element. */
   id?: string;
-  /** Heading element for the title: h1 when the section opens the page (the default here). Body headings follow it. */
+
+  /** Heading element for the title. Body headings follow it. */
   headingLevel?: 'h1' | 'h2';
+
   /** Title, tag, date and author. */
   post?: PostMeta;
+
   /** Words before the date in the meta line. */
   publishedLabel?: string;
+
   /** Word before the author in the meta line. */
   byLabel?: string;
-  /** Cover photo (shown greyscale); without it a neutral photo slot. */
+
+  /** Cover photo; without it a neutral photo slot for legacy articles. */
   cover?: ImageProp;
-  /** Sticky sign-up card; null hides it and the text takes the full width. */
+
+  /** Sticky sign-up card; null hides it. */
   newsletter?: Newsletter | null;
-  /** The post body. */
+
+  /** The original block-based post body. */
   blocks?: PostBlock[];
+
   /** Extra classes on the root element (layout only). */
   class?: string;
 }
@@ -71,8 +86,14 @@ const Heading = headingLevel;
 const H2 = headingLevel === 'h1' ? 'h2' : 'h3';
 const H3 = headingLevel === 'h1' ? 'h3' : 'h4';
 
-const displayType = 'font-(family-name:--font-display,"Sora_Variable",ui-sans-serif,system-ui,sans-serif) font-normal';
-const bodyText = 'text-[1rem] leading-[1.7rem] font-light text-(--color-ink-muted,#9ea3bf)';
+const hasMarkdown = Astro.slots.has('default');
+const showCover = Boolean(cover) || !hasMarkdown;
+
+const displayType =
+  'font-(family-name:--font-display,"Sora_Variable",ui-sans-serif,system-ui,sans-serif) font-normal';
+
+const bodyText =
+  'text-[1rem] leading-[1.7rem] font-light text-(--color-ink-muted,#9ea3bf)';
 ---
 
 <section
@@ -84,7 +105,11 @@ const bodyText = 'text-[1rem] leading-[1.7rem] font-light text-(--color-ink-mute
   id={id}
 >
   <article class="mx-auto w-[min(100%_-_2.5rem,75rem)]">
+
+    <!-- Article header. -->
     <header class="flex flex-col items-center text-center">
+
+      <!-- Category badge. -->
       <span
         class:list={[
           'rounded-(--radius-pill,999px) bg-(--color-success,#47cc88) px-4 py-2 text-[0.625rem] leading-[1.0625rem] font-semibold text-(--color-success-ink,#05071a)',
@@ -95,6 +120,8 @@ const bodyText = 'text-[1rem] leading-[1.7rem] font-light text-(--color-ink-mute
       >
         {post.category}
       </span>
+
+      <!-- Article title. -->
       <Heading
         class:list={[
           displayType,
@@ -106,59 +133,150 @@ const bodyText = 'text-[1rem] leading-[1.7rem] font-light text-(--color-ink-mute
       >
         {post.title}
       </Heading>
-      <p class:list={['mt-4 lg:mt-6', bodyText, reveal.rise]} data-enter data-stagger="top">
-        {publishedLabel} <time datetime={post.isoDate}>{post.date}</time>
-        {post.author && <> {byLabel} {post.author}</>}
+
+      <!-- Published date and author. -->
+      <p
+        class:list={[
+          'mt-4 lg:mt-6',
+          bodyText,
+          reveal.rise,
+        ]}
+        data-enter
+        data-stagger="top"
+      >
+        {publishedLabel}
+
+        <time datetime={post.isoDate}>
+          {post.date}
+        </time>
+
+        {post.author && (
+          <>
+            {' '}{byLabel} {post.author}
+          </>
+        )}
       </p>
+
     </header>
 
-    <div
-      class:list={['mt-8 aspect-[350/138] overflow-hidden rounded-[1rem] md:aspect-[1200/474] lg:mt-15 lg:rounded-(--radius-card,2rem)', reveal.rise]}
-      data-enter
-      data-stagger="top"
-    >
-      {
-        cover ? (
-          <img class="size-full object-cover grayscale" src={cover.src} alt={cover.alt} width="1200" height="474" loading="eager" decoding="async" />
-        ) : (
-          <PhotoSlot label="Cover photo placeholder" />
-        )
-      }
-    </div>
+    <!-- Article cover. -->
+    {
+      showCover && (
+        <div
+          class:list={[
+            'mt-8 aspect-[350/138] overflow-hidden rounded-[1rem] md:aspect-[1200/474] lg:mt-15 lg:rounded-(--radius-card,2rem)',
+            reveal.rise,
+          ]}
+          data-enter
+          data-stagger="top"
+        >
+          {
+            cover ? (
+              <img
+                class="size-full object-cover"
+                src={cover.src}
+                alt={cover.alt}
+                width="1200"
+                height="474"
+                loading="eager"
+                decoding="async"
+              />
+            ) : (
+              <PhotoSlot label="Cover photo placeholder" />
+            )
+          }
+        </div>
+      )
+    }
 
+    <!-- Article body and optional newsletter sidebar. -->
     <div
       class:list={[
-        'mt-8 grid gap-12 lg:mt-[6.875rem] lg:items-start lg:gap-[3.3125rem]',
+        'mt-8 grid gap-12 lg:items-start lg:gap-[3.3125rem]',
+        showCover ? 'lg:mt-[6.875rem]' : 'lg:mt-15',
         newsletter && 'lg:grid-cols-[1fr_20.6875rem]',
       ]}
     >
-      <div class="min-w-0">
+
+      <!-- Article content. -->
+      <div
+        class:list={[
+          'min-w-0',
+          hasMarkdown && 'markdown-body',
+        ]}
+      >
         {
-          blocks.map((block, index) => {
-            const gap = blockGap(blocks[index - 1]?.type, block.type);
-            switch (block.type) {
-              case 'h2':
-                return <H2 class:list={[gap, displayType, 'text-[2rem] leading-[3rem] tracking-[-0.0625rem] md:text-[2.5rem] md:leading-[3.5rem]']}>{block.text}</H2>;
-              case 'h3':
-                return <H3 class:list={[gap, 'text-[1.5rem] leading-[2.1rem] font-normal']}>{block.text}</H3>;
-              case 'p':
-                return <p class:list={[gap, bodyText]}>{block.text}</p>;
-              case 'steps':
-                return (
-                  <ol class:list={[gap, bodyText, 'list-decimal pl-6 marker:text-(--color-ink-muted,#9ea3bf)']}>
-                    {block.items.map((item) => (
-                      <li data-item="row">
-                        {item.title}
-                        <span class="block">{item.text}</span>
-                      </li>
-                    ))}
-                  </ol>
-                );
-            }
-          })
+          hasMarkdown ? (
+            /* Markdown content rendered through the default slot. */
+            <slot />
+          ) : (
+            /* Original block-based article content. */
+            blocks.map((block, index) => {
+              const gap = blockGap(
+                blocks[index - 1]?.type,
+                block.type,
+              );
+
+              switch (block.type) {
+                case 'h2':
+                  return (
+                    <H2
+                      class:list={[
+                        gap,
+                        displayType,
+                        'text-[2rem] leading-[3rem] tracking-[-0.0625rem] md:text-[2.5rem] md:leading-[3.5rem]',
+                      ]}
+                    >
+                      {block.text}
+                    </H2>
+                  );
+
+                case 'h3':
+                  return (
+                    <H3
+                      class:list={[
+                        gap,
+                        'text-[1.5rem] leading-[2.1rem] font-normal',
+                      ]}
+                    >
+                      {block.text}
+                    </H3>
+                  );
+
+                case 'p':
+                  return (
+                    <p class:list={[gap, bodyText]}>
+                      {block.text}
+                    </p>
+                  );
+
+                case 'steps':
+                  return (
+                    <ol
+                      class:list={[
+                        gap,
+                        bodyText,
+                        'list-decimal pl-6 marker:text-(--color-ink-muted,#9ea3bf)',
+                      ]}
+                    >
+                      {block.items.map((item) => (
+                        <li data-item="row">
+                          {item.title}
+
+                          <span class="block">
+                            {item.text}
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
+                  );
+              }
+            })
+          )
         }
       </div>
 
+      <!-- Optional newsletter card. -->
       {
         newsletter && (
           <aside
@@ -169,10 +287,27 @@ const bodyText = 'text-[1rem] leading-[1.7rem] font-light text-(--color-ink-mute
             aria-label={newsletter.title}
             data-enter
           >
-            <p class="text-[1.5rem] leading-[2.1rem]">{newsletter.title}</p>
-            <p class="mt-4 text-[1rem] leading-[1.7rem] font-light">{newsletter.text}</p>
-            <form class="mt-4 grid gap-4" method="post" data-newsletter data-success={newsletter.success}>
-              <label class="sr-only" for={id ? `${id}-email` : 'post-article-email'}>{newsletter.placeholder}</label>
+            <p class="text-[1.5rem] leading-[2.1rem]">
+              {newsletter.title}
+            </p>
+
+            <p class="mt-4 text-[1rem] leading-[1.7rem] font-light">
+              {newsletter.text}
+            </p>
+
+            <form
+              class="mt-4 grid gap-4"
+              method="post"
+              data-newsletter
+              data-success={newsletter.success}
+            >
+              <label
+                class="sr-only"
+                for={id ? `${id}-email` : 'post-article-email'}
+              >
+                {newsletter.placeholder}
+              </label>
+
               <input
                 class="h-[3.6875rem] w-full rounded-[0.5rem] border border-(--color-line,#1c2446) bg-(--color-surface-2,#101636) px-6 text-[1rem] text-(--color-ink,#ffffff) outline-none placeholder:text-(--color-ink-muted,#9ea3bf) focus:border-(--color-accent,#3a6ef2) focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-(--color-accent-soft,#8aa6f8)"
                 id={id ? `${id}-email` : 'post-article-email'}
@@ -182,6 +317,7 @@ const bodyText = 'text-[1rem] leading-[1.7rem] font-light text-(--color-ink-mute
                 required
                 placeholder={newsletter.placeholder}
               />
+
               <button
                 class="h-[3.6875rem] cursor-pointer rounded-[0.5rem] bg-(--color-accent,#3a6ef2) text-[1rem] font-medium text-(--color-accent-ink,#ffffff) [transition:background-color_0.25s] hover:bg-[color-mix(in_srgb,var(--color-accent,#3a6ef2)_92%,white)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-(--color-accent-soft,#8aa6f8)"
                 type="submit"
@@ -189,12 +325,368 @@ const bodyText = 'text-[1rem] leading-[1.7rem] font-light text-(--color-ink-mute
                 {newsletter.button}
               </button>
             </form>
-            <p class="mt-4 text-[0.875rem] leading-[1.4875rem] text-(--color-success,#47cc88)" role="status" data-form-status></p>
+
+            <p
+              class="mt-4 text-[0.875rem] leading-[1.4875rem] text-(--color-success,#47cc88)"
+              role="status"
+              data-form-status
+            ></p>
+
           </aside>
         )
       }
+
     </div>
   </article>
+
   {newsletter && <NewsletterForm client:idle />}
+
   <SectionMotion client:load />
 </section>
+
+<style>
+  /* ------------------------------------------------------------
+   * Markdown article layout.
+   * ------------------------------------------------------------ */
+
+  .markdown-body {
+    width: 100%;
+    max-width: 55rem;
+    margin-inline: auto;
+
+    color: var(--color-ink-muted, #c0b5dc);
+    font-size: 1rem;
+    line-height: 1.85;
+
+    overflow-wrap: anywhere;
+  }
+
+  .markdown-body :global(> :first-child) {
+    margin-top: 0;
+  }
+
+  .markdown-body :global(> :last-child) {
+    margin-bottom: 0;
+  }
+
+
+  /* ------------------------------------------------------------
+   * Headings.
+   * ------------------------------------------------------------ */
+
+  .markdown-body :global(h1),
+  .markdown-body :global(h2),
+  .markdown-body :global(h3),
+  .markdown-body :global(h4),
+  .markdown-body :global(h5),
+  .markdown-body :global(h6) {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+
+    color: var(--color-ink, #ffffff);
+    font-weight: 500;
+    line-height: 1.4;
+
+    scroll-margin-top: 2rem;
+  }
+
+  .markdown-body :global(h1) {
+    font-size: 2.5rem;
+  }
+
+  .markdown-body :global(h2) {
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--color-line, #30204f);
+
+    font-size: 2rem;
+  }
+
+  .markdown-body :global(h3) {
+    font-size: 1.5rem;
+  }
+
+  .markdown-body :global(h4) {
+    font-size: 1.2rem;
+  }
+
+  .markdown-body :global(h5),
+  .markdown-body :global(h6) {
+    font-size: 1rem;
+  }
+
+
+  /* ------------------------------------------------------------
+   * Paragraphs and emphasis.
+   * ------------------------------------------------------------ */
+
+  .markdown-body :global(p) {
+    margin-block: 1rem;
+  }
+
+  .markdown-body :global(strong) {
+    color: var(--color-ink, #ffffff);
+    font-weight: 600;
+  }
+
+  .markdown-body :global(em) {
+    font-style: italic;
+  }
+
+  .markdown-body :global(del) {
+    opacity: 0.7;
+    text-decoration: line-through;
+  }
+
+
+  /* ------------------------------------------------------------
+   * Links.
+   * ------------------------------------------------------------ */
+
+  .markdown-body :global(a) {
+    color: var(--color-accent-soft, #4895ef);
+    text-decoration: none;
+
+    transition: color 0.2s;
+  }
+
+  .markdown-body :global(a:hover) {
+    color: var(--color-accent, #f72585);
+    text-decoration: underline;
+  }
+
+  .markdown-body :global(a:focus-visible) {
+    outline: 2px solid var(--color-accent-soft, #4895ef);
+    outline-offset: 3px;
+    border-radius: 0.2rem;
+  }
+
+
+  /* ------------------------------------------------------------
+   * Lists.
+   * ------------------------------------------------------------ */
+
+  .markdown-body :global(ul),
+  .markdown-body :global(ol) {
+    margin-block: 1rem;
+    padding-left: 1.75rem;
+  }
+
+  .markdown-body :global(ul) {
+    list-style: disc;
+  }
+
+  .markdown-body :global(ol) {
+    list-style: decimal;
+  }
+
+  .markdown-body :global(li) {
+    margin-block: 0.35rem;
+  }
+
+  .markdown-body :global(li > ul),
+  .markdown-body :global(li > ol) {
+    margin-block: 0.35rem;
+  }
+
+  .markdown-body :global(li::marker) {
+    color: var(--color-ink-dim, #998bb8);
+  }
+
+
+  /* ------------------------------------------------------------
+   * GitHub-style task lists.
+   * ------------------------------------------------------------ */
+
+  .markdown-body :global(.task-list-item) {
+    list-style: none;
+  }
+
+  .markdown-body :global(.task-list-item input[type="checkbox"]) {
+    margin-right: 0.5rem;
+    accent-color: var(--color-accent, #f72585);
+  }
+
+
+  /* ------------------------------------------------------------
+   * Inline code.
+   * ------------------------------------------------------------ */
+
+  .markdown-body :global(:not(pre) > code) {
+    padding: 0.2rem 0.4rem;
+
+    border-radius: 0.35rem;
+    background: var(--color-surface-3, #241746);
+
+    color: var(--color-accent-soft, #4895ef);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.9em;
+  }
+
+
+  /* ------------------------------------------------------------
+   * Source code blocks.
+   * ------------------------------------------------------------ */
+
+  .markdown-body :global(pre) {
+    margin-block: 1.5rem;
+    padding: 1.5rem;
+
+    max-width: 100%;
+    overflow-x: auto;
+
+    border: 1px solid var(--color-line, #30204f);
+    border-radius: var(--radius-panel, 1rem);
+
+    background: var(--color-surface, #100b29);
+
+    font-family: var(--font-mono, monospace);
+    font-size: 0.9rem;
+    line-height: 1.8;
+
+    tab-size: 4;
+    white-space: pre;
+    overflow-wrap: normal;
+
+    scrollbar-width: thin;
+    scrollbar-color:
+      var(--color-line, #30204f)
+      transparent;
+  }
+
+  .markdown-body :global(pre code) {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+
+    white-space: inherit;
+    overflow-wrap: normal;
+  }
+
+
+  /* ------------------------------------------------------------
+   * Blockquotes.
+   * ------------------------------------------------------------ */
+
+  .markdown-body :global(blockquote) {
+    margin-block: 1.5rem;
+    padding: 0.75rem 1.25rem;
+
+    border-left: 3px solid var(--color-accent, #f72585);
+    border-radius: 0 0.5rem 0.5rem 0;
+
+    background: var(--color-surface, #100b29);
+  }
+
+  .markdown-body :global(blockquote p:first-child) {
+    margin-top: 0;
+  }
+
+  .markdown-body :global(blockquote p:last-child) {
+    margin-bottom: 0;
+  }
+
+
+  /* ------------------------------------------------------------
+   * Images.
+   * ------------------------------------------------------------ */
+
+  .markdown-body :global(img) {
+    display: block;
+
+    max-width: 100%;
+    height: auto;
+
+    margin: 1.5rem auto;
+
+    border-radius: var(--radius-panel, 1rem);
+  }
+
+
+  /* ------------------------------------------------------------
+   * Tables.
+   * ------------------------------------------------------------ */
+
+  .markdown-body :global(table) {
+    display: block;
+
+    width: max-content;
+    max-width: 100%;
+
+    margin-block: 1.5rem;
+
+    border-collapse: collapse;
+    overflow-x: auto;
+  }
+
+  .markdown-body :global(th),
+  .markdown-body :global(td) {
+    padding: 0.65rem 1rem;
+
+    border: 1px solid var(--color-line, #30204f);
+
+    text-align: left;
+  }
+
+  .markdown-body :global(th) {
+    background: var(--color-surface-2, #191036);
+    color: var(--color-ink, #ffffff);
+
+    font-weight: 600;
+  }
+
+  .markdown-body :global(tbody tr:nth-child(even)) {
+    background: var(--color-surface, #100b29);
+  }
+
+
+  /* ------------------------------------------------------------
+   * Horizontal rules.
+   * ------------------------------------------------------------ */
+
+  .markdown-body :global(hr) {
+    margin-block: 2rem;
+
+    border: 0;
+    border-top: 1px solid var(--color-line, #30204f);
+  }
+
+
+  /* ------------------------------------------------------------
+   * Responsive layout.
+   * ------------------------------------------------------------ */
+
+  @media (max-width: 768px) {
+    .markdown-body {
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .markdown-body :global(h1) {
+      font-size: 2rem;
+    }
+
+    .markdown-body :global(h2) {
+      font-size: 1.65rem;
+    }
+
+    .markdown-body :global(h3) {
+      font-size: 1.35rem;
+    }
+
+    .markdown-body :global(pre) {
+      padding: 1rem;
+      font-size: 0.8rem;
+    }
+
+    .markdown-body :global(th),
+    .markdown-body :global(td) {
+      padding: 0.5rem 0.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .markdown-body :global(a) {
+      transition: none;
+    }
+  }
+</style>

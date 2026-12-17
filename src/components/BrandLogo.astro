@@ -1,0 +1,56 @@
+
+---
+/**
+ * Escape from Lily brand mark.
+ *
+ * A stylised lily drawn with accent and accent-soft strokes.
+ * Colours read the theme tokens with fallbacks; size comes from `class`.
+ *
+ * Shared by the site header and footer.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg
+  class:list={['shrink-0', className]}
+  viewBox="0 0 64 64"
+  width="64"
+  height="64"
+  fill="none"
+  aria-hidden="true"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <!-- Upper petals. -->
+  <path
+    d="M32 48C20 41 10 25 15 12c11 3 17 14 17 25C31 22 38 10 44 7c8 16 0 32-12 41Z"
+    stroke="var(--color-accent, #f72585)"
+    stroke-width="2.6"
+  />
+
+  <!-- Lower petals. -->
+  <path
+    d="M32 48C17 48 7 37 6 26c11-2 21 7 26 22 8-14 17-21 26-19-2 12-12 20-26 19Z"
+    stroke="var(--color-accent-soft, #4895ef)"
+    stroke-width="2.6"
+  />
+
+  <!-- Stem. -->
+  <path
+    d="M32 36v21"
+    stroke="var(--color-ink-muted, #c0b5dc)"
+    stroke-width="2"
+  />
+
+  <!-- Central highlight. -->
+  <circle
+    cx="32"
+    cy="29"
+    r="2.5"
+    fill="var(--color-ink, #ffffff)"
+  />
+</svg>

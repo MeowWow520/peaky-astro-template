@@ -17,6 +17,7 @@
  */
 import ArrowButton from './ArrowButton.astro';
 import ChartCard from './ChartCard.astro';
+import PreviewCard from './PreviewCard.astro';
 import SectionMotion from './SectionMotion';
 import { reveal } from './reveal';
 import { defaultIntro, defaultRows, defaultTitle, type FeatureRow } from './content';
@@ -83,7 +84,28 @@ const rowGrid = {
           const chartRight = index % 2 === 1;
           return (
             <li class:list={['grid items-center gap-7 lg:gap-[4.25rem]', chartRight ? rowGrid.chartRight : rowGrid.chartLeft]} data-item="row">
-              <ChartCard chart={row.chart} class:list={['w-full md:max-w-[31.25rem]', chartRight && 'lg:order-2']} stat={row.stat} />
+              
+{
+  row.preview ? (
+    <PreviewCard
+      preview={row.preview}
+      class:list={[
+        'w-full md:max-w-[31.25rem]',
+        chartRight && 'lg:order-2',
+      ]}
+    />
+  ) : (
+    <ChartCard
+      chart={row.chart}
+      stat={row.stat}
+      class:list={[
+        'w-full md:max-w-[31.25rem]',
+        chartRight && 'lg:order-2',
+      ]}
+    />
+  )
+}
+
               <div class="max-w-[28.3125rem]">
                 <RowTitle
                   class:list={[

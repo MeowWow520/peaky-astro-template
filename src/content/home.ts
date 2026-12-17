@@ -6,115 +6,213 @@ import type { ComponentProps } from 'astro/types';
 import type IconCards from '../sections/icon-cards/IconCards.astro';
 import type JourneyBento from '../sections/journey-bento/JourneyBento.astro';
 import type FeatureRows from '../sections/feature-rows/FeatureRows.astro';
-import type PricingPlans from '../sections/pricing-plans/PricingPlans.astro';
 import type ContactSplit from '../sections/contact-split/ContactSplit.astro';
 import { contact as contactDetails } from '../data/site';
-import { clientLogos, faq, plans, testimonials } from './shared';
+import { faq } from './shared';
+import type LogoMarquee from '../sections/logo-marquee/LogoMarquee.astro';
+import {
+  siOpenjdk,
+  siOpengl,
+  siApachemaven,
+} from 'simple-icons';
+
 
 export const home = {
+
   hero: {
-    badge: { label: 'Version 2.0 is live. See what’s new!', href: '/blog' },
-    title: ['Grow Your Business', 'with Peaky'],
-    intro: 'Powering Your Growth with Modern Cloud Software Made for Scale, Speed, Clarity, and Steady Results.',
-    primary: { label: 'Start Free Trial', href: '/pricing' },
-    secondary: { label: 'Talk to Sales', href: '#contact' },
+    badge: { label: 'Currently in Development', href: 'https://github.com/MeowWow520/escape-from-lily-java' },
+    title: ['Escape from Lily', 'Beyond the Ordinary'],
+    intro: 'An experimental open-source Java project built for curiosity, creativity, and exploration.',
+    primary: { label: 'Github', href: 'https://github.com/MeowWow520/escape-from-lily-java' },
+    secondary: { label: 'Get Started', href: '/#features' },
+    dashboardImage: null,
+    dashboardCode: {
+      project: 'escape-from-lily',
+      filename: 'Main.java',
+      branch: 'main',
+      runtime: 'Java 25',
+      code: `package moe.meowwow520.efl;
+
+public class Main {
+
+    public static void main(String[] args) {
+        // Every great idea starts somewhere.
+        System.out.println(
+            "Beyond the ordinary."
+        );
+    }
+
+}`,
+    },
   },
+
   logos: {
-    caption: 'Relied on by thousands of teams around the world',
-    logos: clientLogos,
-  },
+    variant: 'band',
+    caption: 'Built with modern technologies',
+    duration: 40,
+    logos: [
+      { name: 'Java', path: siOpenjdk.path },
+      { name: 'LWJGL', mark: 'none' },
+      { name: 'GLFW', mark: 'none' },
+      { name: 'OpenGL', path: siOpengl.path },
+      { name: 'NanoVG', mark: 'none' },
+      { name: 'Maven', path: siApachemaven.path },
+    ],
+  } satisfies ComponentProps<typeof LogoMarquee>,
   intro: {
-    title: ['We Help Your', 'Business Move Faster'],
-    intro: 'Our goal is to give people and teams the tools to do their most inventive work.',
+    title: ['Built with Curiosity', 'Designed for Exploration'],
+    intro: 'Exploring the possibilities of software development, one component at a time.',
     items: [
       {
         icon: 'flow',
-        title: 'Simpler Workflows',
-        text: 'Work Together Across Teams and Projects with Peaky’s Clear, Shared and Easy-to-Use Planning Tools',
+        title: 'Built from the Ground Up',
+        text: 'From window management to rendering and user interfaces, exploring how software works beneath the surface.',
       },
       {
         icon: 'shield',
-        title: 'Strong Data Safety',
-        text: 'Keep Your Private Records Safe with Modern Encryption and Layered Security Controls built in',
+        title: 'Driven by Curiosity',
+        text: 'An open-ended project shaped by curiosity, creativity, experimentation, and the freedom to try something different.',
       },
     ],
   } satisfies ComponentProps<typeof IconCards>,
   journey: {
-    title: 'Our Story and Purpose',
-    intro: 'Discover Our Path, Our Values, and Our Promise to Deliver Dependable Software That Helps Your Business Grow',
+    title: 'Behind the Project',
+    intro: 'A closer look at the architecture, ideas, and ongoing development of Escape from Lily.',
     integration: {
-      title: 'Quick Integration',
-      text: 'Peaky’s Open Connection Options Keep Every Tool in Sync.',
-      stat: '200%',
-      statLabel: 'Quicker Setup',
-      note: 'Our goal is to give people and teams the room to do more.',
+      title: 'Native Architecture',
+      text: 'Exploring desktop application development through a modular architecture and native graphics APIs.',
+      stat: 'Java 25',
+      statLabel: 'The foundation of Escape from Lily',
+      note: 'Powered by GLFW, OpenGL, and NanoVG through LWJGL.',
+      apps: [
+        {
+          name: 'OpenJDK',
+          path: siOpenjdk.path,
+          color: '#f72585',
+        },
+        {
+          name: 'LWJGL',
+          color: '#c0b5dc',
+        },
+        {
+          name: 'OpenGL',
+          path: siOpengl.path,
+          color: '#4895ef',
+        },
+      ],
     },
     infrastructure: {
-      title: 'Elastic Infrastructure',
-      text: 'Peaky’s Elastic Infrastructure Grows with Your Rising Demand and Daily Workloads.',
-      stat: '120k+',
-      trend: '9.2%',
-      statLabel: 'Active users across the globe',
+      title: 'An Evolving Project',
+      text: 'An independent project that grows through continuous learning, experimentation, and refinement.',
+      stat: 'WIP',
+      statLabel: 'Currently in development',
       items: [
-        { icon: 'user', title: 'Flexible User Journeys', text: 'Built Around Real Needs' },
-        { icon: 'pen', title: 'Round-the-Clock Help', text: 'A Real Person Ready to Help' },
+        { icon: 'flow', title: 'Modular Design', text: 'Independent and reusable components' },
+        { icon: 'pen', title: 'Open Development', text: 'Source code available on GitHub' },
       ],
     },
   } satisfies ComponentProps<typeof JourneyBento>,
+
   how: {
-    title: 'How Peaky Works',
-    intro: 'Built to Make Your Day Simpler and Get the Most from Every Peaky Feature and Report',
+    title: 'Under the Hood',
+    intro: 'Explore the systems and technologies behind Escape from Lily.',
     rows: [
       {
-        chart: 'bars',
-        stat: { value: '25%', trend: '9.2%', label: 'Typical revenue uplift' },
-        title: 'Quick and Simple Onboarding for All.',
-        text: 'Explore Our Guided and Friendly Setup Flow, Designed to Get Your Team Live and Working Quickly and With Ease.',
-        cta: { label: 'See Details', href: '/pricing' },
+        preview: {
+          kind: 'code',
+          filename: 'Window.java',
+          code: `public class Window implements AutoCloseable {
+
+    private long handle;
+
+    public long getHandle() {
+        return handle;
+    }
+
+    @Override
+    public void close() {
+        glfwDestroyWindow(handle);
+    }
+
+}`,
+        },
+        title: 'Window System',
+        text: 'Exploring window creation, lifecycle management, event handling, and OpenGL context configuration through GLFW and LWJGL.',
+        cta: { label: 'View Source', href: 'https://github.com/MeowWow520/escape-from-lily-java' },
       },
       {
-        chart: 'radar',
-        title: 'A Smooth Fit with the Way You Work.',
-        text: 'See How Peaky Connects with the Systems and Processes You Already Use, Keeping Disruption Low and Output High.',
-        cta: { label: 'See Details', href: '/case-studies' },
+        preview: {
+          kind: 'diagram',
+          title: 'Rendering Architecture',
+          nodes: [
+            {
+              title: 'UI Components',
+              description: 'Reusable interface elements',
+            },
+            {
+              title: 'NanoVG',
+              description: 'Vector graphics rendering',
+            },
+            {
+              title: 'OpenGL',
+              description: 'Graphics rendering backend',
+            },
+            {
+              title: 'Native Graphics',
+              description: 'Hardware-accelerated rendering',
+            },
+          ],
+        },
+        title: 'Rendering & UI',
+        text: 'Exploring graphics rendering with OpenGL and NanoVG, with the goal of building a flexible and reusable user interface system.',
+        cta: { label: 'View Source', href: 'https://github.com/MeowWow520/escape-from-lily-java' },
       },
       {
-        chart: 'lines',
-        stat: { value: '120k+', trend: '9.2%', label: 'Active users across the globe' },
-        title: 'Expert Help at Every Single Stage.',
-        text: 'Enjoy a Hands-On Onboarding Experience with Peaky, Where Our Specialists Offer Tailored Guidance and Support.',
-        cta: { label: 'See Details', href: '/blog' },
+        preview: {
+          kind: 'code',
+          filename: 'Logging Example.java',
+          code: `private static final Logger LOGGER =
+    LogManager.getLogger(Main.class);
+
+public static void main(String[] args) {
+
+    LOGGER.info("Application started");
+
+    try {
+        // Application logic
+    } catch (Exception e) {
+        LOGGER.error("Unexpected error", e);
+    }
+
+}`,
+        },
+        title: 'Diagnostics',
+        text: 'Exploring structured logging, exception handling, and diagnostic tools to make application behavior easier to understand and debug.',
+        cta: { label: 'View Source', href: 'https://github.com/MeowWow520/escape-from-lily-java' },
       },
     ],
   } satisfies ComponentProps<typeof FeatureRows>,
-  pricing: {
-    title: 'Pick Your Plan',
-    intro: 'Made to Keep Things Simple and Give You Full Access to Peaky’s Latest Smart Finance Tools',
-    ...plans,
-  } satisfies ComponentProps<typeof PricingPlans>,
-  testimonials,
+
   faq,
   contact: {
     id: 'contact',
     headingLevel: 'h2' as const,
-    title: ['Get in Touch with', 'the Peaky Team'],
+    title: ["Let's Get", 'in Touch'],
     intro:
-      'Whether you have a question about our plans, need a hand with setup, or want to learn how Peaky can help your business grow, we’re always happy to help you.',
-    infoTitle: 'Contact Details:',
+      'Have an idea, found a bug, or simply want to talk about the project? Feel free to reach out.',
+    infoTitle: 'Find Me On',
     info: [
+      { label: 'GitHub:', value: 'MeowWow520', href: 'https://github.com/MeowWow520' },
       { label: 'Email:', value: contactDetails.email, href: `mailto:${contactDetails.email}` },
-      { label: 'Phone:', value: contactDetails.phone, href: `tel:${contactDetails.phone.replace(/[^\d+]/g, '')}` },
     ],
-    form: {
-      fields: [
-        { name: 'firstName', label: 'First Name *', placeholder: 'Your first name', type: 'text', required: true, half: true },
-        { name: 'lastName', label: 'Last Name *', placeholder: 'Your last name', type: 'text', required: true, half: true },
-        { name: 'email', label: 'Email*', placeholder: 'you@example.com', type: 'email', required: true },
-        { name: 'subject', label: 'Subject*', placeholder: 'What is it about?', type: 'text', required: true },
-        { name: 'message', label: 'Your Message', placeholder: 'Write your message here', type: 'textarea' },
+    feedback: {
+      title: 'Join the Conversation',
+      text: 'Share your ideas, report bugs, or contribute to Escape from Lily.',
+      links: [
+        { label: 'Open an Issue', href: 'https://github.com/MeowWow520/escape-from-lily-java/issues/new' },
+        { label: 'Pull Requests', href: 'https://github.com/MeowWow520/escape-from-lily-java/pulls' },
+        { label: 'View Repository', href: 'https://github.com/MeowWow520/escape-from-lily-java' },
       ],
-      submit: 'Send Message',
-      success: 'Thanks! This demo form does not send anything yet. Connect it to your form service.',
     },
   } satisfies ComponentProps<typeof ContactSplit>,
 };

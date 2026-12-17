@@ -4,6 +4,8 @@
  * once here and every page follows.
  */
 
+import type { SocialName } from '../sections/site-footer/content';
+
 export interface Link {
   label: string;
   href: string;
@@ -16,15 +18,15 @@ export interface MenuGroup {
 }
 
 export const site = {
-  name: 'Peaky',
+  name: 'Escape From Lily',
   /** Short line used in the home page <title>; empty uses the name alone. */
-  tagline: 'Finance software that grows with you',
+  tagline: 'Beyond the Ordinary',
   description:
-    'Peaky is a cloud finance platform for growing teams: dashboards, budgets, reports and integrations in one calm, fast workspace.',
+    'An experimental open-source Java project built for curiosity, creativity, and exploration.',
   /** BCP 47 language tag for <html lang> and og:locale. */
-  locale: 'en',
+  locale: 'en-US',
   /** <meta name="theme-color">; keep it equal to --color-bg in src/styles/theme.css. */
-  themeColor: '#05071a',
+  themeColor: '#08051a',
   /** Default social image (1200×630) in public/. null omits og:image. */
   ogImage: '/og-default.png' as string | null,
 } as const;
@@ -33,69 +35,74 @@ export const site = {
 export const header = {
   brand: site.name,
   homeHref: '/',
-  menuLabel: 'Explore',
+  menuLabel: "Explore",
   menu: [
     {
-      title: 'Product',
+      title: "Project",
       links: [
-        { label: 'Home', href: '/' },
-        { label: 'Features', href: '/#features' },
-        { label: 'Pricing', href: '/pricing' },
+        { label: "Home", href: "/" },
+        { label: "Features", href: "/#features" },
+        { label: "FAQ", href: "/#faq" },
       ],
     },
     {
-      title: 'Resources',
+      title: "Development",
       links: [
-        { label: 'Case Studies', href: '/case-studies' },
-        { label: 'Case Study Detail', href: '/case-studies/retail-sales-lift' },
-        { label: 'Blog', href: '/blog' },
-        { label: 'Blog Post', href: '/blog/ai-in-everyday-finance' },
+        { label: "Source Code", href: "https://github.com/MeowWow520/escape-from-lily-java" },
+        { label: "Releases", href: "https://github.com/MeowWow520/escape-from-lily-java/releases" },
+        { label: "Blog", href: "https://meowwow520.moe" },
       ],
     },
     {
-      title: 'Company',
+      title: "Community",
       links: [
-        { label: 'Contact', href: '/#contact' },
-        { label: 'FAQ', href: '/#faq' },
-        { label: '404 Page', href: '/404' },
+        { label: "Issues", href: "https://github.com/MeowWow520/escape-from-lily-java/issues" },
+        { label: "Pull Request", href: "https://github.com/MeowWow520/escape-from-lily-java/pulls" },
+      ],
+    },
+    {
+      title: "Socials",
+      links: [
+        { label: "X/Twitter", href: "https://x.com/MeowWow520" },
+        { label: "Bilibili", href: "https://space.bilibili.com/535544136" },
+        { label: "Github", href: "https://github.com/MeowWow520" },
       ],
     },
   ] satisfies MenuGroup[],
   links: [
-    { label: 'Features', href: '/#features' },
-    { label: 'Pricing', href: '/pricing' },
-    { label: 'Talk to Us', href: '/#contact' },
+    { label: "Features", href: "/#features" },
+    { label: "Blog", href: "/blog" },
   ] satisfies Link[],
-  cta: { label: 'Start Your Free Trial', href: '/pricing' } satisfies Link,
+  cta: { label: "Get start", href: "https://github.com/MeowWow520/escape-from-lily-java" } satisfies Link,
 };
 
-export type SocialName = 'facebook' | 'instagram' | 'x' | 'linkedin';
+export type { SocialName } from '../sections/site-footer/content';
 
 /** Footer: tagline beside the logo, the two link rows, copyright and socials. */
 export const footer = {
   brand: site.name,
   homeHref: '/',
-  tagline: 'Tools that keep your numbers clear and your business moving',
+  tagline: 'Explore. Create. Discover.',
   primaryLinks: [
-    { label: 'Case Studies', href: '/case-studies' },
-    { label: 'Pricing', href: '/pricing' },
-    { label: 'Talk to Us', href: '/#contact' },
+    { label: 'Features', href: '/#features' },
+    { label: 'Source Code', href: 'https://github.com/MeowWow520/escape-from-lily-java' },
+    { label: 'Releases', href: 'https://github.com/MeowWow520/escape-from-lily-java/releases' },
   ] satisfies Link[],
   legalLinks: [
     { label: 'Blog', href: '/blog' },
     { label: 'FAQ', href: '/#faq' },
   ] satisfies Link[],
-  copyright: ['Copyright © 2026 Peaky Labs.', 'Every Right Reserved'],
-  socials: [
-    { name: 'facebook', label: 'Peaky on Facebook', href: 'https://www.facebook.com/' },
-    { name: 'instagram', label: 'Peaky on Instagram', href: 'https://www.instagram.com/' },
-    { name: 'x', label: 'Peaky on X', href: 'https://x.com/' },
-    { name: 'linkedin', label: 'Peaky on LinkedIn', href: 'https://www.linkedin.com/' },
+  copyright: [`Copyright © ${new Date().getFullYear()} MeowWow520.`, 'All Rights Reserved.'],
+    socials: [
+    { name: 'x', label: 'X / Twitter', href: 'https://x.com/' },
+    { name: 'bilibili', label: 'Bilibili', href: 'https://space.bilibili.com/' },
+    { name: 'github', label: 'GitHub', href: 'https://github.com/MeowWow520' },
+    { name: 'steam', label: 'Steam', href: 'https://steamcommunity.com/id/MeowWow520_Official/'}
   ] satisfies { name: SocialName; label: string; href: string }[],
 };
 
+
 /** Contact details used in the home page's contact section. Replace them with your own. */
 export const contact = {
-  email: 'hello@example.com',
-  phone: '(555) 010-2040',
+  email: 'MeowWow520@Gmail.com',
 };

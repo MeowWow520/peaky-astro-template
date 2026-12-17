@@ -20,16 +20,52 @@ export interface Stat {
   label: string;
 }
 
-/** One row: a chart card beside a title, a text and a button. Rows alternate sides. */
-export interface FeatureRow {
-  chart: ChartKind;
-  /** Figure box under the chart (bars and lines only; the radar has no room for it). */
-  stat?: Stat;
+
+/** A node displayed in an architecture diagram. */
+export interface DiagramNode {
+  title: string;
+  description?: string;
+}
+
+/** Custom previews supported by the feature rows. */
+export type FeaturePreview =
+  | {
+      kind: 'code';
+      filename: string;
+      code: string;
+    }
+  | {
+      kind: 'image';
+      src: string;
+      alt: string;
+      caption?: string;
+    }
+  | {
+      kind: 'diagram';
+      title?: string;
+      nodes: DiagramNode[];
+    };
+
+/** One row: a visual card beside a title, a text and a button. Rows alternate sides. */
+export type FeatureRow = {
   title: string;
   text: string;
   /** Button under the text; null hides it. */
   cta?: Link | null;
-}
+} & (
+  | {
+      chart: ChartKind;
+      /** Figure box under the chart. */
+      stat?: Stat;
+      preview?: never;
+    }
+  | {
+      preview: FeaturePreview;
+      chart?: never;
+      stat?: never;
+    }
+);
+
 
 export const defaultTitle = 'How It Works';
 

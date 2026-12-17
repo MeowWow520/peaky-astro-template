@@ -54,3 +54,13 @@ export const defaultForm: ContactForm = {
   submit: 'Send Message',
   success: 'Thanks! This demo form does not send anything yet. Connect it to your form service.',
 };
+
+/** An alternative feedback card displayed instead of the contact form. */
+export interface ContactFeedback {
+  title: string;
+  text: string;
+  links: {
+    label: string;
+    href: string;
+  }[];
+}

@@ -1,6 +1,7 @@
 /** 404 page copy. */
 export const notFound = {
-  title: 'This Page Got Lost.',
-  intro: 'Sorry, we couldn’t find the page you asked for. It may have moved, or the link may be wrong. Head back home and we’ll help you find your way from there.',
-  cta: { label: 'Back to Home', href: '/' },
+  title: 'Lost Beyond Lily.',
+  intro: 'It seems you have wandered a little too far. The page you are looking for does not exist, but there is still plenty to explore.',
+  cta: { label: 'Return to Lily', href: '/' },
 };
+
